@@ -23,7 +23,7 @@ Now we can execute the simulation using the above configuration.  But we also ne
 ```
 generator_location=$(pwd)/Sparkov_Data_Generation
 data_folder=$(pwd)/data/generated
-master_pub_key=$(pwd)/secrets/master_key.pub"))
+master_pub_key=$(pwd)/secrets/master_key.pub
 dbworkload run -w transactionmac.py -c ${num_connections} --uri "$conn_str" -d $(( ${duration} * 60 )) \
     --args "{
         \"customers\": ${customers},
