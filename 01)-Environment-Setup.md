@@ -26,11 +26,13 @@ Then we need to make sure the following packages are installed, which you may wa
 ```
 python3 -m venv venv
 # and either
+source venv/bin/activate
 venv/bin/pip3 install psycopg
 venv/bin/pip3 install faker
 venv/bin/pip3 install numpy
 venv/bin/pip3 install cryptography
 # or
+venv\Scripts\Activate.ps1
 venv/Scripts/pip3 install psycopg
 venv/Scripts/pip3 install faker
 venv/Scripts/pip3 install numpy
