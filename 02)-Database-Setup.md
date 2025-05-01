@@ -18,3 +18,25 @@ Then we'll execute the sql to create a single credit card transaction table and 
 ```
 cockroach sql --url "$conn_str" -f transaction.sql
 ```
+
+## Master Encryption Key
+For this demonstration we're using a database table for our key registry with envelope encryption using a master key that is stored locally. 
+ But it is recommended you use a key vault or dedicated secrets manager for production deployments.  This will offer simplified key management and allow us to leverage asymmetric encryption for our data keys stored in the key registry.  Data keys that are used to encrypt data in CRDB must be symmetric and we will use an initialization vector for each encryption record.  For now we just need to create a master key for our database key registry table.  Your passphrase must be between 4 and 1023 characters.
+```
+mkdir -p secrets
+
+openssl genpkey \
+  -algorithm RSA \
+  -aes-256-cbc \
+  -pkeyopt rsa_keygen_bits:4096 \
+  -out secrets/master_key.pem
+
+openssl rsa \
+  -in secrets/master_key.pem \
+  -passin pass:<passphrase> \
+  -pubout \
+  -out secrets/master_key.pub
+
+chmod 600 secrets/master_key.pem
+chmod 644 secrets/master_key.pub
+```
