@@ -29,10 +29,12 @@ python3 -m venv venv
 venv/bin/pip3 install psycopg
 venv/bin/pip3 install faker
 venv/bin/pip3 install numpy
+venv/bin/pip3 install cryptography
 # or
 venv/Scripts/pip3 install psycopg
 venv/Scripts/pip3 install faker
 venv/Scripts/pip3 install numpy
+venv/Scripts/pip3 install cryptography
 ```
 
 
