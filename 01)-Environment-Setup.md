@@ -31,12 +31,14 @@ venv/bin/pip3 install psycopg
 venv/bin/pip3 install faker
 venv/bin/pip3 install numpy
 venv/bin/pip3 install cryptography
+venv/bin/pip3 install PySimpleGUI
 # or
 venv\Scripts\Activate.ps1
 venv/Scripts/pip3 install psycopg
 venv/Scripts/pip3 install faker
 venv/Scripts/pip3 install numpy
 venv/Scripts/pip3 install cryptography
+venv/Scripts/pip3 install PySimpleGUI
 ```
 
 
