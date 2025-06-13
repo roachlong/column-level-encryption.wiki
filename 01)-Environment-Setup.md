@@ -74,5 +74,5 @@ $days=10
 $start_date=(Get-Date).ToString('MM-dd-yyyy')
 $end_date=(Get-Date).AddDays($days).ToString('MM-dd-yyyy')
 cd Sparkov_Data_Generation
-../venv/Scripts/python ./datagen.py -n ${customers} -o ../data/generated ${start_date} ${end_date}
+python ./datagen.py -n ${customers} -o ../data/generated ${start_date} ${end_date}
 ```
